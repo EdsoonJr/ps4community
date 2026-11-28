@@ -39,6 +39,7 @@
         <a href="#desbloqueio" class="nav-item active"><i class="fa-solid fa-unlock-keyhole"></i> Desbloqueio</a>
         <a href="#goldhen" class="nav-item"><i class="fa-solid fa-sliders"></i> GoldHEN</a>
         <a href="#online" class="nav-item"><i class="fa-solid fa-wifi"></i> Jogar Online</a>
+        <a href="#downloads" class="nav-item"><i class="fa-solid fa-cloud-arrow-down"></i> Downloads PKG</a>
         <a href="#problemas" class="nav-item"><i class="fa-solid fa-wrench"></i> Resolução de Erros</a>
         <a href="#hosts" class="nav-item"><i class="fa-solid fa-globe"></i> Hosts</a>
         <a href="#faq" class="nav-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
@@ -79,7 +80,9 @@
       <!-- Atalhos de Navegação Rápida -->
       <div class="quick-badges">
         <span class="badge-label">Acesso rápido:</span>
+        <a href="#downloads" class="quick-chip"><i class="fa-solid fa-cloud-arrow-down"></i> Downloads PKG</a>
         <a href="#problemas" class="quick-chip"><i class="fa-solid fa-triangle-exclamation"></i> Resolver Erros</a>
+        <a href="#online" class="quick-chip"><i class="fa-solid fa-wifi"></i> Jogar Online</a>
         <a href="#desbloqueio" class="quick-chip"><i class="fa-solid fa-globe"></i> Como Desbloquear</a>
         <a href="#goldhen" class="quick-chip"><i class="fa-solid fa-sliders"></i> Configurar GoldHEN</a>
         <a href="#hosts" class="quick-chip"><i class="fa-solid fa-server"></i> Links de Hosts</a>
@@ -140,6 +143,37 @@
       </div>
 
       <div class="guide-cards-wrapper" id="onlineGuidesContainer">
+        <!-- Injetado dinamicamente via app.js -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO: LINKS ÚTEIS & DOWNLOADS ESSENCIAIS (.PKG) -->
+    <section id="downloads" class="content-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube purple-cube"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+          <div>
+            <h2>Central de Downloads Úteis (.PKG)</h2>
+            <p>Links diretos e testados para as melhores lojas de jogos, emuladores, utilitários e aplicativos essenciais.</p>
+          </div>
+        </div>
+        <div class="section-action-tag">
+          <i class="fa-solid fa-box-archive"></i> Arquivos PKG Prontos
+        </div>
+      </div>
+
+      <!-- Filtros de Categoria para os Downloads -->
+      <div class="problem-filter-pills download-filter-pills">
+        <button class="d-pill active" data-filter="all">Todos os Downloads</button>
+        <button class="d-pill" data-filter="Lojas">Lojas de Jogos</button>
+        <button class="d-pill" data-filter="Multiplayer">Multiplayer</button>
+        <button class="d-pill" data-filter="Mídia & Streaming">Mídia & Streaming</button>
+        <button class="d-pill" data-filter="Utilitários">Utilitários</button>
+        <button class="d-pill" data-filter="Patches">Patches</button>
+      </div>
+
+      <!-- Mini Cards Grid de Downloads -->
+      <div class="downloads-mini-grid" id="downloadsGrid">
         <!-- Injetado dinamicamente via app.js -->
       </div>
     </section>
@@ -242,6 +276,8 @@
         <ul>
           <li><a href="#desbloqueio">Como Desbloquear</a></li>
           <li><a href="#goldhen">Configurações do GoldHEN</a></li>
+          <li><a href="#online">Jogar Online</a></li>
+          <li><a href="#downloads">Downloads PKG</a></li>
           <li><a href="#problemas">Resolução de Problemas</a></li>
           <li><a href="#hosts">Lista de Hosts</a></li>
         </ul>

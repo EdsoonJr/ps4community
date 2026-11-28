@@ -6,11 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   renderUnlockGuides();
   renderGoldhenGuides();
   renderOnlineGuides();
+  renderDownloads("all");
   renderProblemSolutions("all");
   renderHosts();
   renderFAQs();
   initSearch();
   initProblemFilters();
+  initDownloadFilters();
 });
 
 // 1. RENDERIZAR GUIA DE DESBLOQUEIO (NAVEGADOR)
@@ -388,9 +390,10 @@ function initSearch() {
       clearBtn.style.display = val.length > 0 ? "block" : "none";
     }
 
-    // Filtra cards de problemas e tutoriais online
+    // Filtra cards de problemas e tutoriais online e downloads
     renderProblemSolutions("all", val);
     renderOnlineGuides(val);
+    renderDownloads("all", val);
 
     // Se estiver pesquisando, rola suavemente até a seção de problemas se ela tiver resultados
     if (val.length > 2) {
@@ -407,6 +410,7 @@ function initSearch() {
       clearBtn.style.display = "none";
       renderProblemSolutions("all");
       renderOnlineGuides();
+      renderDownloads("all");
     });
   }
 }
@@ -420,6 +424,85 @@ function initProblemFilters() {
       pill.classList.add("active");
       const filter = pill.getAttribute("data-filter");
       renderProblemSolutions(filter);
+    });
+  });
+}
+
+// 8.5 RENDERIZAR MINICARDS DE DOWNLOADS (.PKG)
+function renderDownloads(filter = "all", searchQuery = "") {
+  const grid = document.getElementById("downloadsGrid");
+  if (!grid || typeof DOWNLOADS_LIST === "undefined") return;
+
+  let filtered = DOWNLOADS_LIST;
+
+  if (filter !== "all") {
+    filtered = filtered.filter(d => d.category.toLowerCase() === filter.toLowerCase());
+  }
+
+  if (searchQuery.trim() !== "") {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(d =>
+      d.name.toLowerCase().includes(q) ||
+      d.desc.toLowerCase().includes(q) ||
+      d.category.toLowerCase().includes(q) ||
+      d.filename.toLowerCase().includes(q) ||
+      d.badge.toLowerCase().includes(q)
+    );
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; background: rgba(15, 23, 42, 0.6); border-radius: 14px; border: 1px dashed rgba(168, 85, 247, 0.3);">
+        <i class="fa-solid fa-box-open" style="font-size: 2.2rem; color: var(--text-dim); margin-bottom: 0.8rem;"></i>
+        <h4 style="color: #fff; margin-bottom: 0.3rem;">Nenhum arquivo PKG encontrado</h4>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">Tente buscar por outro termo ou limpe o campo de pesquisa.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <article class="download-mini-card" id="pkg-${item.id}">
+      <div class="dl-card-top">
+        <div class="dl-card-icon" style="color: ${item.glowColor || '#38bdf8'}; border-color: ${item.glowColor || '#38bdf8'}44; background: ${item.glowColor || '#38bdf8'}18;">
+          <i class="${item.icon}"></i>
+        </div>
+        <span class="dl-category-badge" style="border-color: ${item.glowColor || '#38bdf8'}55; color: ${item.glowColor || '#38bdf8'}; background: ${item.glowColor || '#38bdf8'}12;">
+          ${item.badge}
+        </span>
+      </div>
+
+      <div class="dl-card-info">
+        <h3 class="dl-card-title">${item.name}</h3>
+        <p class="dl-card-desc">${item.desc}</p>
+        <div class="dl-filename" title="${item.filename}">
+          <i class="fa-solid fa-file-zipper"></i>
+          <span>${item.filename}</span>
+        </div>
+      </div>
+
+      <div class="dl-card-actions">
+        <a href="${item.url}" target="_blank" class="btn-download-pkg" style="--card-glow: ${item.glowColor || '#38bdf8'};">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          <span>Baixar .PKG</span>
+        </a>
+        <button class="btn-copy-pkg" onclick="copyHostUrl('${item.url}')" title="Copiar Link do MediaFire">
+          <i class="fa-solid fa-copy"></i>
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+// 8.6 FILTROS RÁPIDOS DA SEÇÃO DE DOWNLOADS
+function initDownloadFilters() {
+  const pills = document.querySelectorAll(".d-pill");
+  pills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      pills.forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      const filter = pill.getAttribute("data-filter");
+      renderDownloads(filter);
     });
   });
 }

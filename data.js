@@ -58,7 +58,7 @@ const MAIN_GUIDES = [
       },
       {
         step: "Passo 3: Habilitar as Opções do GoldHEN",
-        text: "Ative as funções essenciais: marque o 'FTP Server' para conexões via PC/celular, 'BinLoader Server' e 'Klog Server' para injeção de payloads quando necessário."
+        text: "Ative as funções primordiais: marque as duas caixinhas do 'FTP Server' para conexões via PC/celular,para injeção de payloads quando necessário."
       },
       {
         step: "Passo 4: Travar Atualizações da Sony (Block Firmware Updates)",
@@ -360,5 +360,119 @@ const FREQUENT_FAQS = [
   {
     question: "O que é o GoldHEN e para que ele serve exatamente?",
     answer: "O GoldHEN é o 'Homebrew Enabler' definitivo do PS4. É ele que habilita o Package Installer para instalar jogos, libera o servidor FTP, desbloqueia o menu de cheats em tempo real, permite instalar temas personalizados e trava atualizações automáticas indesejadas da Sony."
+  }
+];
+
+// 6. LINKS ÚTEIS & DOWNLOADS ESSENCIAIS (.PKG)
+const DOWNLOADS_LIST = [
+  {
+    id: "infinitykkj-store",
+    name: "InfinityKKJ Store",
+    category: "Lojas",
+    icon: "fa-solid fa-store",
+    badge: "Loja PKG",
+    desc: "Loja completa de jogos e homebrews diretamente na tela do seu console.",
+    filename: "Infinitykkj-STORE-0.0.12-PS4-Beta-PKG.pkg",
+    url: "https://www.mediafire.com/file/mvn32nb7btgkjng/Infinitykkj-STORE-0.0.12-PS4-Beta-PKG.pkg/file",
+    glowColor: "#38bdf8"
+  },
+  {
+    id: "nullstore",
+    name: "NullStore",
+    category: "Lojas",
+    icon: "fa-solid fa-basket-shopping",
+    badge: "Loja Alternativa",
+    desc: "Loja prática e leve para baixar jogos e aplicativos homebrew.",
+    filename: "NL_store-PS4-1.0.pkg",
+    url: "https://www.mediafire.com/file/ny2kar5jj03s3mn/NL_store-PS4-1.0.pkg/file",
+    glowColor: "#a855f7"
+  },
+  {
+    id: "xemolink",
+    name: "XeMoLink (GTA 5 Online)",
+    category: "Multiplayer",
+    icon: "fa-solid fa-gamepad",
+    badge: "Multiplayer LAN",
+    desc: "Aplicativo oficial do Xemolink para jogar GTA 5 online com a galera.",
+    filename: "XeMoLink_.pkg",
+    url: "https://www.mediafire.com/file/c7jk2czjn9oykgs/XeMoLink_.pkg/file",
+    glowColor: "#10b981"
+  },
+  {
+    id: "elysiumnet",
+    name: "ElysiumNet Installer",
+    category: "Multiplayer",
+    icon: "fa-solid fa-network-wired",
+    badge: "Multiplayer Comunitário",
+    desc: "Instalador do ElysiumNet para conectar seu PS4 a redes LAN online.",
+    filename: "ElysiumInstaller_(1).pkg",
+    url: "https://www.mediafire.com/file/ny2jdxd0128dlj0/ElysiumInstaller_%25281%2529.pkg/file",
+    glowColor: "#06b6d4"
+  },
+  {
+    id: "jobeeslair",
+    name: "JobeesLair",
+    category: "Lojas",
+    icon: "fa-solid fa-cubes",
+    badge: "Central Homebrew",
+    desc: "Catálogo completo com diversos utilitários e aplicativos da comunidade.",
+    filename: "JobeesLair-PS4-0.1.6-Beta-6.pkg",
+    url: "https://www.mediafire.com/file/m1vbqwr8s9mr5au/JobeesLair-PS4-0.1.6-Beta-6.pkg/file",
+    glowColor: "#f59e0b"
+  },
+  {
+    id: "gnmscale",
+    name: "GNMSCALE",
+    category: "Utilitários",
+    icon: "fa-solid fa-display",
+    badge: "Gráficos & Escala",
+    desc: "Ajuste de escala de tela, resoluções e modos gráficos avançados.",
+    filename: "GNMSCALE00000000-nofg.pkg",
+    url: "https://www.mediafire.com/file/c17zd4dzvy69rnd/IV0000-GNMS00001_00-GNMSCALE00000000-nofg.pkg/file",
+    glowColor: "#6366f1"
+  },
+  {
+    id: "unlock-eafc27",
+    name: "Unlock EA Sports FC 27",
+    category: "Patches",
+    icon: "fa-solid fa-futbol",
+    badge: "Unlock Offline",
+    desc: "Patch de desbloqueio offline para modos do EA Sports FC.",
+    filename: "EA.SPORTS.FC.27_UNLOCK_OFFLINE.pkg",
+    url: "https://www.mediafire.com/file/mqzhvaw4btwctlg/%255BSuperPSX%255D-EA.SPORTS.FC.27_CUSA57220_UNLOCK_OFFLINE_OPOISSO893.pkg/file",
+    glowColor: "#22c55e"
+  },
+  {
+    id: "tube-2022",
+    name: "tube.2022 (YouTube sem Anúncio)",
+    category: "Mídia & Streaming",
+    icon: "fa-brands fa-youtube",
+    badge: "YouTube No-Ads",
+    desc: "Assista a vídeos no YouTube sem comerciais e com alta velocidade.",
+    filename: "tube.2022.pkg",
+    url: "https://www.mediafire.com/file/q9361lngx59ggrf/tube.2022.pkg/file",
+    glowColor: "#ef4444"
+  },
+  {
+    id: "avatar-changer",
+    name: "PS4 Avatar Changer (Lapy)",
+    category: "Utilitários",
+    icon: "fa-solid fa-user-gear",
+    badge: "Personalização",
+    desc: "Troque seus avatares e imagens de perfil offline com facilidade.",
+    filename: "PS4_AVATAR_CHANGER_LAPY20015_v1.02.pkg",
+    url: "https://www.mediafire.com/file/b0u6ltmms95v52z/PS4_AVATAR_CHANGER_LAPY20015_v1.02.pkg/file",
+    glowColor: "#ec4899"
+  },
+  {
+    id: "kick-iptv",
+    name: "Kick-IPTV",
+    category: "Mídia & Streaming",
+    icon: "fa-solid fa-tv",
+    badge: "Canais & IPTV",
+    desc: "Player de listas IPTV para assistir canais e streams no PlayStation 4.",
+    filename: "Kick-IPTV.pkg",
+    url: "https://www.mediafire.com/file/romisb46p46qu1i/Kick-IPTV.pkg/file",
+    glowColor: "#14b8a6"
   }
 ];
