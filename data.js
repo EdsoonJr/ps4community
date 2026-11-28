@@ -61,8 +61,8 @@ const MAIN_GUIDES = [
         text: "Ative as funções primordiais: marque as duas caixinhas do 'FTP Server' para conexões via PC/celular,para injeção de payloads quando necessário."
       },
       {
-        step: "Passo 4: Travar Atualizações da Sony (Block Firmware Updates)",
-        text: "Na aba 'System Settings', confirme que a opção 'Block Updates' está marcada. Isso impede que a Sony baixe ou instale qualquer firmware novo por engano."
+        step: "Passo 4: Plugin Settings",
+        text: "Da os updates em baixo e ative todas as"
       },
       {
         step: "Passo 5: Ativar o Cheat Menu e Plugins",
@@ -432,15 +432,32 @@ const DOWNLOADS_LIST = [
     glowColor: "#6366f1"
   },
   {
-    id: "unlock-eafc27",
-    name: "Unlock EA Sports FC 27",
+    id: "eafc27-bundle",
+    name: "EA SPORTS FC 27 (Jogo Completo + Updates)",
     category: "Patches",
     icon: "fa-solid fa-futbol",
-    badge: "Unlock Offline",
-    desc: "Patch de desbloqueio offline para modos do EA Sports FC.",
-    filename: "EA.SPORTS.FC.27_UNLOCK_OFFLINE.pkg",
-    url: "https://www.mediafire.com/file/mqzhvaw4btwctlg/%255BSuperPSX%255D-EA.SPORTS.FC.27_CUSA57220_UNLOCK_OFFLINE_OPOISSO893.pkg/file",
-    glowColor: "#22c55e"
+    badge: "Jogo + Updates + Unlock",
+    desc: "Atenção: O jogo só funciona se instalar os 3 arquivos (Jogo Base, Update e Unlock).",
+    isFeatured: true,
+    glowColor: "#22c55e",
+    importantNotice: "IMPORTANTE: O jogo só vai funcionar com os 3 arquivos: BASE, UPDATE e UNLOCK! Use um navegador com bloqueador de anúncios (Brave ou Vivaldi) para baixar sem pop-ups.",
+    links: [
+      {
+        label: "Jogo Base + Unlock",
+        badge: "Obrigatório",
+        url: "https://mocha.my/share/sgRUd91K3L7CxG4wwGYVsx7BBhrWZafY"
+      },
+      {
+        label: "Update v1.07 (Testado - Game Atual)",
+        badge: "Recomendado",
+        url: "https://mocha.my/share/ABXDrJKNKfPemtQGgY97oFvhQ5DSkQGn"
+      },
+      {
+        label: "Update v1.10 (Backport - Novo)",
+        badge: "Alternativo",
+        url: "https://akirabox.to/E9Qz9AALDzOL/file"
+      }
+    ]
   },
   {
     id: "tube-2022",

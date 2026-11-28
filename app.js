@@ -445,7 +445,8 @@ function renderDownloads(filter = "all", searchQuery = "") {
       d.name.toLowerCase().includes(q) ||
       d.desc.toLowerCase().includes(q) ||
       d.category.toLowerCase().includes(q) ||
-      d.filename.toLowerCase().includes(q) ||
+      (d.filename && d.filename.toLowerCase().includes(q)) ||
+      (d.links && d.links.some(l => l.label.toLowerCase().includes(q))) ||
       d.badge.toLowerCase().includes(q)
     );
   }
@@ -462,7 +463,7 @@ function renderDownloads(filter = "all", searchQuery = "") {
   }
 
   grid.innerHTML = filtered.map(item => `
-    <article class="download-mini-card" id="pkg-${item.id}">
+    <article class="download-mini-card ${item.isFeatured ? 'featured-download-card' : ''}" id="pkg-${item.id}">
       <div class="dl-card-top">
         <div class="dl-card-icon" style="color: ${item.glowColor || '#38bdf8'}; border-color: ${item.glowColor || '#38bdf8'}44; background: ${item.glowColor || '#38bdf8'}18;">
           <i class="${item.icon}"></i>
@@ -475,21 +476,51 @@ function renderDownloads(filter = "all", searchQuery = "") {
       <div class="dl-card-info">
         <h3 class="dl-card-title">${item.name}</h3>
         <p class="dl-card-desc">${item.desc}</p>
-        <div class="dl-filename" title="${item.filename}">
-          <i class="fa-solid fa-file-zipper"></i>
-          <span>${item.filename}</span>
-        </div>
+
+        ${item.importantNotice ? `
+          <div class="dl-notice-box">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span><strong>AVISO:</strong> ${item.importantNotice}</span>
+          </div>
+        ` : ''}
+
+        ${item.filename ? `
+          <div class="dl-filename" title="${item.filename}">
+            <i class="fa-solid fa-file-zipper"></i>
+            <span>${item.filename}</span>
+          </div>
+        ` : ''}
       </div>
 
-      <div class="dl-card-actions">
-        <a href="${item.url}" target="_blank" class="btn-download-pkg" style="--card-glow: ${item.glowColor || '#38bdf8'};">
-          <i class="fa-solid fa-cloud-arrow-down"></i>
-          <span>Baixar .PKG</span>
-        </a>
-        <button class="btn-copy-pkg" onclick="copyHostUrl('${item.url}')" title="Copiar Link do MediaFire">
-          <i class="fa-solid fa-copy"></i>
-        </button>
-      </div>
+      ${item.links && item.links.length > 0 ? `
+        <!-- Multi Links para Jogos com Base + Update + Unlock -->
+        <div class="dl-multi-links-list">
+          ${item.links.map(link => `
+            <div class="dl-link-item">
+              <a href="${link.url}" target="_blank" class="btn-multi-download">
+                <div class="multi-link-left">
+                  <i class="fa-solid fa-cloud-arrow-down"></i>
+                  <span>${link.label}</span>
+                </div>
+                <span class="multi-link-badge">${link.badge}</span>
+              </a>
+              <button class="btn-copy-pkg" onclick="copyHostUrl('${link.url}')" title="Copiar Link">
+                <i class="fa-solid fa-copy"></i>
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      ` : `
+        <div class="dl-card-actions">
+          <a href="${item.url}" target="_blank" class="btn-download-pkg" style="--card-glow: ${item.glowColor || '#38bdf8'};">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span>Baixar .PKG</span>
+          </a>
+          <button class="btn-copy-pkg" onclick="copyHostUrl('${item.url}')" title="Copiar Link de Download">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </div>
+      `}
     </article>
   `).join("");
 }
