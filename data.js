@@ -360,6 +360,10 @@ const FREQUENT_FAQS = [
   {
     question: "O que é o GoldHEN e para que ele serve exatamente?",
     answer: "O GoldHEN é o 'Homebrew Enabler' definitivo do PS4. É ele que habilita o Package Installer para instalar jogos, libera o servidor FTP, desbloqueia o menu de cheats em tempo real, permite instalar temas personalizados e trava atualizações automáticas indesejadas da Sony."
+  },
+  {
+    question: "Como baixar e instalar jogos da maneira certa no PS4 desbloqueado?",
+    answer: "A ordem obrigatória é sempre instalar: <strong>1º o Jogo Base (.pkg)</strong> » <strong>2º o Update / Atualização (.pkg)</strong> » <strong>3º as DLCs (.pkg)</strong>. Lembrando que <strong>as DLCs são sempre opcionais</strong>! Nunca instale o update antes do jogo base para não dar erro de versão ou corromper o arquivo."
   }
 ];
 
