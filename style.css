@@ -143,12 +143,29 @@ body {
   box-shadow: 0 0 15px rgba(0, 112, 209, 0.6);
 }
 
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 .brand-title {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: #fff;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .neon-text {
@@ -158,14 +175,16 @@ body {
 
 .brand-tagline {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
 }
 
 .brand-by {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-accent);
   font-size: 0.72rem;
   font-weight: 700;
@@ -174,11 +193,11 @@ body {
   border: 1px solid rgba(0, 210, 255, 0.4);
   padding: 0.15rem 0.55rem;
   border-radius: 50px;
-  vertical-align: middle;
-  margin-left: 0.45rem;
   letter-spacing: 0.5px;
   text-shadow: none;
   box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-menu {
@@ -1785,6 +1804,10 @@ body {
     padding: 0 1rem;
   }
 
+  .brand-title-row {
+    gap: 0.4rem;
+  }
+
   .brand-title {
     font-size: 1.05rem;
   }
@@ -1792,11 +1815,10 @@ body {
   .brand-by {
     font-size: 0.65rem;
     padding: 0.1rem 0.45rem;
-    margin-left: 0.25rem;
   }
 
   .brand-tagline {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
   }
 
   .brand-ps-logo {
@@ -1989,12 +2011,22 @@ body {
 
 /* 3. SMARTPHONES MENORES (<= 480px) */
 @media (max-width: 480px) {
+  .brand-title-row {
+    gap: 0.35rem;
+  }
+
   .brand-title {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   .brand-by {
-    display: none; /* Oculta na navbar minúscula para não esmagar a logo */
+    font-size: 0.6rem;
+    padding: 0.08rem 0.4rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.58rem;
+    letter-spacing: 0.5px;
   }
 
   .hero-heading {
