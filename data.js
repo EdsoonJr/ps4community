@@ -220,7 +220,7 @@ const PROBLEM_SOLUTIONS = [
     badgeType: "alert",
     icon: "fa-solid fa-power-off",
     problemSummary: "Ao abrir o host para desbloquear, o console desliga sozinho (Kernel Panic) ou congela a tela. Isso acontece por excesso de dados no navegador ou por tentar desbloquear logo após ligar o console sem dar tempo de carregar a memória RAM.",
-    tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7704492453633608966", // Vídeo oficial do Edson Junior sobre apagar cookies e travamento
+    tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7705627990461304084", // Vídeo oficial do Edson Junior sobre apagar cookies e travamento
     solutionSteps: [
       {
         step: "Dica de Ouro: Espere de 30s a 1 Minuto ao Ligar o PS4",
@@ -285,8 +285,8 @@ const PROBLEM_SOLUTIONS = [
         text: "Não coloque os arquivos .pkg dentro de pastas. Eles devem ficar diretamente na raiz (ex: E:\\jogo.pkg)."
       },
       {
-        step: "Passo 3: Tabela de Partição MBR",
-        text: "Se for um HD externo de grande capacidade, certifique-se no Windows de que a tabela de partição é MBR (e não GPT)."
+        step: "Passo 3: Configurar Debug Settings",
+        text: "Ative todas as caixinhas no Debug Settings"
       }
     ],
     extraInfo: "Dúvidas sobre formatação você encontra nos vídeos rápidos do meu perfil."
