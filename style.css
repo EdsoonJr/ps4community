@@ -1290,6 +1290,231 @@ body {
   box-shadow: 0 0 15px rgba(254, 44, 85, 0.4);
 }
 
+.footer-groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.footer-group-btn {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.footer-wa-btn {
+  background: rgba(37, 211, 102, 0.15);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  color: #25d366;
+}
+
+.footer-wa-btn:hover {
+  background: #25d366;
+  color: #041f0f;
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.5);
+  transform: translateY(-2px);
+}
+
+.footer-tiktok-group-btn {
+  background: rgba(254, 44, 85, 0.15);
+  border: 1px solid rgba(254, 44, 85, 0.4);
+  color: #fff;
+}
+
+.footer-tiktok-group-btn:hover {
+  background: linear-gradient(135deg, var(--tiktok-pink), #e11d48);
+  box-shadow: 0 0 16px rgba(254, 44, 85, 0.5);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   SEÇÃO COMUNIDADE & GRUPOS OFICIAIS
+   ===================================================== */
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.community-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.community-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.whatsapp-card {
+  border-color: rgba(37, 211, 102, 0.25);
+}
+
+.whatsapp-card::before {
+  background: linear-gradient(90deg, transparent, #25d366, transparent);
+}
+
+.whatsapp-card:hover {
+  border-color: rgba(37, 211, 102, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(37, 211, 102, 0.25);
+}
+
+.whatsapp-card:hover::before {
+  opacity: 1;
+}
+
+.tiktok-community-card {
+  border-color: rgba(254, 44, 85, 0.25);
+}
+
+.tiktok-community-card::before {
+  background: linear-gradient(90deg, #25f4ee, #fe2c55, transparent);
+}
+
+.tiktok-community-card:hover {
+  border-color: rgba(254, 44, 85, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(254, 44, 85, 0.25);
+}
+
+.tiktok-community-card:hover::before {
+  opacity: 1;
+}
+
+.community-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-card .community-card-icon {
+  background: rgba(37, 211, 102, 0.15);
+  color: #25d366;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+}
+
+.tiktok-community-card .community-card-icon {
+  background: rgba(254, 44, 85, 0.15);
+  color: var(--tiktok-pink);
+  border: 1px solid rgba(254, 44, 85, 0.4);
+}
+
+.community-card:hover .community-card-icon {
+  transform: scale(1.1);
+}
+
+.community-card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.5rem;
+}
+
+.community-badge {
+  align-self: flex-start;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 50px;
+  border: 1px solid;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wa-badge {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.4);
+  color: #4ade80;
+}
+
+.tt-badge {
+  background: rgba(254, 44, 85, 0.12);
+  border-color: rgba(254, 44, 85, 0.4);
+  color: #fda4af;
+}
+
+.community-card-body h3 {
+  color: #fff;
+  font-family: var(--font-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.community-card-body p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0 0 0.5rem;
+}
+
+.btn-community {
+  text-decoration: none;
+  font-family: var(--font-accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: all 0.25s ease;
+  width: fit-content;
+}
+
+.btn-wa {
+  background: #25d366;
+  color: #031a0c;
+  box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+}
+
+.btn-wa:hover {
+  background: #22c35e;
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(37, 211, 102, 0.65);
+}
+
+.btn-tt {
+  background: linear-gradient(135deg, #fe2c55, #25f4ee);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(254, 44, 85, 0.4);
+}
+
+.btn-tt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(254, 44, 85, 0.65);
+}
+
 .footer-copyright {
   max-width: 1240px;
   margin: 0 auto;
@@ -1949,9 +2174,20 @@ body {
   /* Grids Adaptativos (1 Coluna Fluida sem Quebra) */
   .problems-grid,
   .downloads-mini-grid,
-  .hosts-flex-grid {
+  .hosts-flex-grid,
+  .community-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+
+  .community-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.25rem;
+  }
+
+  .btn-community {
+    width: 100%;
   }
 
   .video-cover-box {
