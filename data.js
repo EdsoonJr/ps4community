@@ -220,7 +220,7 @@ const PROBLEM_SOLUTIONS = [
     badgeType: "alert",
     icon: "fa-solid fa-power-off",
     problemSummary: "Ao abrir o host para desbloquear, o console desliga sozinho (Kernel Panic) ou congela a tela. Isso acontece por excesso de dados no navegador ou por tentar desbloquear logo após ligar o console sem dar tempo de carregar a memória RAM.",
-    tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7705627990461304084", // Vídeo oficial do Edson Junior sobre apagar cookies e travamento
+    tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7704492453633608966", // Vídeo oficial do Edson Junior sobre apagar cookies e travamento
     solutionSteps: [
       {
         step: "Dica de Ouro: Espere de 30s a 1 Minuto ao Ligar o PS4",
@@ -251,7 +251,7 @@ const PROBLEM_SOLUTIONS = [
     badgeType: "gold",
     icon: "fa-solid fa-lock",
     problemSummary: "Ao ligar o console, os jogos aparecem com um cadeado e não abrem. Isso acontece simplesmente porque o console foi desligado por completo e o GoldHEN ainda não foi carregado nessa sessão.",
-    tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7704200273719233800",
+    tiktokVideoUrl: "",
     solutionSteps: [
       {
         step: "Passo 1: Reativar o GoldHEN",

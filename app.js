@@ -34,7 +34,7 @@ function renderUnlockGuides() {
           </div>
         </div>
 
-        <a href="${unlockGuide.tiktokVideoUrl}" target="_blank" class="btn-watch-tiktok" title="Assistir tutorial no TikTok">
+        <a href="${unlockGuide.tiktokVideoUrl}" target="_blank" rel="noopener noreferrer" class="btn-watch-tiktok" title="Assistir tutorial no TikTok">
           <i class="fa-brands fa-tiktok"></i>
           <span>Assistir Vídeo no TikTok</span>
         </a>
@@ -77,7 +77,7 @@ function renderGoldhenGuides() {
           </div>
         </div>
 
-        <a href="${goldhenGuide.tiktokVideoUrl}" target="_blank" class="btn-watch-tiktok" title="Assistir passo a passo no TikTok">
+        <a href="${goldhenGuide.tiktokVideoUrl}" target="_blank" rel="noopener noreferrer" class="btn-watch-tiktok" title="Assistir passo a passo no TikTok">
           <i class="fa-brands fa-tiktok"></i>
           <span>Assistir Configuração no TikTok</span>
         </a>
@@ -140,7 +140,7 @@ function renderOnlineGuides(searchQuery = "") {
       ` : filtered.map(guide => `
         <article class="problem-card online-card" id="card-${guide.id}">
           <!-- Capa Estilizada de Vídeo / Tutorial -->
-          <div class="video-cover-box" onclick="window.open('${guide.tiktokVideoUrl || guide.officialUrl}', '_blank')" title="${guide.tiktokVideoUrl ? 'Assistir tutorial no TikTok' : 'Acessar página oficial'}">
+          <div class="video-cover-box" onclick="window.open('${guide.tiktokVideoUrl || guide.officialUrl}', '_blank', 'noopener,noreferrer')" title="${guide.tiktokVideoUrl ? 'Assistir tutorial no TikTok' : 'Acessar página oficial'}">
             <div class="cover-bg-art ${guide.coverClass || 'cover-art-default'}"></div>
             <div class="video-cover-overlay">
               <div class="cover-badge-top" style="border-color: rgba(16, 185, 129, 0.4);">
@@ -190,13 +190,13 @@ function renderOnlineGuides(searchQuery = "") {
 
               <!-- Botões de Ação Direta -->
               <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                <a href="${guide.officialUrl}" target="_blank" style="flex: 1; min-width: 130px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; text-decoration: none; padding: 0.65rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s ease;">
+                <a href="${guide.officialUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 130px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; text-decoration: none; padding: 0.65rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s ease;">
                   <i class="fa-solid fa-download"></i>
                   <span>${guide.id === 'jogar-nuvem-psbox' ? 'Baixar no GitHub' : 'Site Oficial'}</span>
                 </a>
 
                 ${guide.tiktokVideoUrl ? `
-                  <a href="${guide.tiktokVideoUrl}" target="_blank" class="btn-open-tiktok-video" style="flex: 1; min-width: 130px; margin-top: 0; padding: 0.65rem; font-size: 0.8rem;">
+                  <a href="${guide.tiktokVideoUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-tiktok-video" style="flex: 1; min-width: 130px; margin-top: 0; padding: 0.65rem; font-size: 0.8rem;">
                     <i class="fa-brands fa-tiktok"></i>
                     <span>Ver no TikTok</span>
                   </a>
@@ -247,7 +247,7 @@ function renderProblemSolutions(filter = "all", searchQuery = "") {
     return `
       <article class="problem-card" id="card-${prob.id}">
         <!-- Capa Estilizada do Vídeo TikTok -->
-        <div class="video-cover-box" onclick="window.open('${prob.tiktokVideoUrl}', '_blank')">
+        <div class="video-cover-box" onclick="window.open('${prob.tiktokVideoUrl}', '_blank', 'noopener,noreferrer')">
           <div class="video-cover-overlay">
             <div class="cover-badge-top">
               <i class="fa-brands fa-tiktok"></i>
@@ -289,7 +289,7 @@ function renderProblemSolutions(filter = "all", searchQuery = "") {
               </div>
             `).join("")}
 
-            <a href="${prob.tiktokVideoUrl}" target="_blank" class="btn-open-tiktok-video">
+            <a href="${prob.tiktokVideoUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-tiktok-video">
               <i class="fa-brands fa-tiktok"></i>
               <span>Ver Demonstração Prática no TikTok</span>
             </a>
@@ -341,7 +341,7 @@ function renderHosts() {
             <i class="fa-regular fa-copy"></i>
             <span>Copiar Link</span>
           </button>
-          <a href="${host.url}" target="_blank" class="btn-open-host" title="Testar no navegador">
+          <a href="${host.url}" target="_blank" rel="noopener noreferrer" class="btn-open-host" title="Testar no navegador">
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
         </div>
@@ -497,7 +497,7 @@ function renderDownloads(filter = "all", searchQuery = "") {
         <div class="dl-multi-links-list">
           ${item.links.map(link => `
             <div class="dl-link-item">
-              <a href="${link.url}" target="_blank" class="btn-multi-download">
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="btn-multi-download">
                 <div class="multi-link-left">
                   <i class="fa-solid fa-cloud-arrow-down"></i>
                   <span>${link.label}</span>
@@ -512,7 +512,7 @@ function renderDownloads(filter = "all", searchQuery = "") {
         </div>
       ` : `
         <div class="dl-card-actions">
-          <a href="${item.url}" target="_blank" class="btn-download-pkg" style="--card-glow: ${item.glowColor || '#38bdf8'};">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-download-pkg" style="--card-glow: ${item.glowColor || '#38bdf8'};">
             <i class="fa-solid fa-cloud-arrow-down"></i>
             <span>Baixar .PKG</span>
           </a>
