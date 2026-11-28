@@ -115,12 +115,13 @@ body {
 }
 
 .nav-container {
-  max-width: 1240px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
 
 .brand {
@@ -202,26 +203,34 @@ body {
 
 .nav-menu {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
 }
 
 .nav-item {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.65rem;
   border-radius: var(--radius-sm);
   transition: all 0.25s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .nav-item:hover, .nav-item.active {
   color: #fff;
-  background: rgba(0, 112, 209, 0.15);
-  box-shadow: inset 0 0 0 1px rgba(0, 112, 209, 0.4);
+  background: rgba(0, 112, 209, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(0, 112, 209, 0.45);
+}
+
+.nav-social {
+  flex-shrink: 0;
 }
 
 .btn-tiktok-main {
@@ -229,15 +238,18 @@ body {
   border: 1px solid rgba(254, 44, 85, 0.4);
   color: #fff;
   text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.55rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
   border-radius: 50px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   transition: all 0.3s ease;
   box-shadow: 0 0 12px rgba(254, 44, 85, 0.25);
+  white-space: nowrap;
+  flex-shrink: 0;
+  height: 38px;
 }
 
 .btn-tiktok-main:hover {
@@ -1710,8 +1722,8 @@ body {
    RESPONSIVIDADE COMPLETA (TABLETS & SMARTPHONES)
    ===================================================== */
 
-/* 1. TABLETS E TELAS MÉDIAS (<= 992px) */
-@media (max-width: 992px) {
+/* 1. NOTEBOOKS MENORES, TABLETS E DISPOSITIVOS MÓVEIS (<= 1180px) */
+@media (max-width: 1180px) {
   .nav-social {
     display: none;
   }
