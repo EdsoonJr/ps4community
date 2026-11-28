@@ -433,31 +433,14 @@ const DOWNLOADS_LIST = [
   },
   {
     id: "eafc27-bundle",
-    name: "EA SPORTS FC 27 (Jogo Completo + Updates)",
+    name: "EA SPORTS FC 27 (Completo)",
     category: "Patches",
     icon: "fa-solid fa-futbol",
-    badge: "Jogo + Updates + Unlock",
-    desc: "Atenção: O jogo só funciona se instalar os 3 arquivos (Jogo Base, Update e Unlock).",
-    isFeatured: true,
-    glowColor: "#22c55e",
-    importantNotice: "IMPORTANTE: O jogo só vai funcionar com os 3 arquivos: BASE, UPDATE e UNLOCK! Use um navegador com bloqueador de anúncios (Brave ou Vivaldi) para baixar sem pop-ups.",
-    links: [
-      {
-        label: "Jogo Base + Unlock",
-        badge: "Obrigatório",
-        url: "https://mocha.my/share/sgRUd91K3L7CxG4wwGYVsx7BBhrWZafY"
-      },
-      {
-        label: "Update v1.07 (Testado - Game Atual)",
-        badge: "Recomendado",
-        url: "https://mocha.my/share/ABXDrJKNKfPemtQGgY97oFvhQ5DSkQGn"
-      },
-      {
-        label: "Update v1.10 (Backport - Novo)",
-        badge: "Alternativo",
-        url: "https://akirabox.to/E9Qz9AALDzOL/file"
-      }
-    ]
+    badge: "Jogo + Updates",
+    desc: "Pacote com links e instruções do Jogo Base, Updates v1.07/v1.10 e Unlock.",
+    filename: "EA_SPORTS_FC_27_PACOTE_COMPLETO",
+    url: "https://docs.google.com/document/d/1qdpe5qi8GnX4SVE6GTaLxDKGZ-AlCzKqFAXn47Tm0S4/edit?usp=sharing",
+    glowColor: "#22c55e"
   },
   {
     id: "tube-2022",
