@@ -73,7 +73,7 @@ const MAIN_GUIDES = [
   }
 ];
 
-// 2. SEÇÃO: COMO JOGAR ONLINE & CLOUD GAMING NO PS4 DESBLOQUEADO (3 CARDS COMPLETOS)
+// 2. SEÇÃO: COMO JOGAR ONLINE & CLOUD GAMING NO PS4 DESBLOQUEADO (PADRÃO CARDS COM VÍDEO + SANFONA)
 const ONLINE_GUIDES = [
   // CARD 1: XEMOLINK (GTA 5 ONLINE)
   {
@@ -82,29 +82,31 @@ const ONLINE_GUIDES = [
     badge: "GTA 5 Online",
     badgeType: "fire",
     icon: "fa-solid fa-gamepad",
+    coverClass: "cover-art-xemolink",
     programName: "XeMoistiesGames (Xemolink)",
+    tags: ["GTA 5 Online", "Xemolink", "Multiplayer LAN"],
     officialUrl: "https://xemoistiesgames.com/",
-    shortDesc: "Guia completo ensinando a configurar o Xemolink no computador e no PS4 para entrar no modo multiplayer do GTA 5 com outros jogadores.",
+    shortDesc: "Configure o Xemolink no PC e PS4 para jogar GTA 5 Multiplayer com a comunidade com segurança e sem risco de ban da PSN.",
     tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7712154297588354310", // Vídeo oficial do Edson Junior
     writtenGuide: [
       {
-        step: "Passo 1: Acessar o Site Oficial e Baixar o XeMoHost",
-        text: "Acesse o site oficial <a href='https://xemoistiesgames.com/' target='_blank' class='inline-host-link'>xemoistiesgames.com</a> e faça o download do cliente para o seu computador."
+        step: "Passo 1: Baixar o XeMoHost no PC",
+        text: "Acesse <a href='https://xemoistiesgames.com/' target='_blank' class='inline-host-link'>xemoistiesgames.com</a> e baixe o aplicativo para o seu computador."
       },
       {
-        step: "Passo 2: Fazer Login com o Discord",
-        text: "Abra o aplicativo ou site do Xemolink e conecte-se utilizando a sua conta do Discord para autenticar o acesso."
+        step: "Passo 2: Login com Discord",
+        text: "Abra o aplicativo ou site do Xemolink e conecte-se com sua conta Discord para autenticação."
       },
       {
-        step: "Passo 3: Baixar o Xemolink (.pkg) e Instalar no PS4",
-        text: "Baixe o arquivo .pkg do Xemolink, passe para o pendrive em exFAT e instale no PS4 pelo Package Installer do GoldHEN."
+        step: "Passo 3: Instalar o .pkg no PS4",
+        text: "Baixe o arquivo .pkg do Xemolink, coloque no pendrive (exFAT) e instale via Package Installer do GoldHEN."
       },
       {
-        step: "Passo 4: Linkar o Código do PS4 no Site do Xemolink",
-        text: "Abra o aplicativo Xemolink no seu PS4. Ele exibirá um código na tela. Digite esse código no site do Xemolink para sincronizar. Depois abra o GTA 5 no modo LAN/Online e aproveite!"
+        step: "Passo 4: Sincronizar Código e Jogar",
+        text: "Abra o Xemolink no PS4, digite o código gerado no site e abra o GTA 5 no modo LAN/Online para jogar!"
       }
     ],
-    importantTip: "Jogue sempre conectado via cabo de rede ethernet para manter o menor ping possível e evitar desconexões durante as missões."
+    importantTip: "Jogue conectado via cabo de rede ethernet para manter o menor ping possível e evitar desconexões."
   },
 
   // CARD 2: ELYSIUMNET
@@ -114,29 +116,31 @@ const ONLINE_GUIDES = [
     badge: "ElysiumNet Hub",
     badgeType: "gold",
     icon: "fa-solid fa-network-wired",
+    coverClass: "cover-art-elysium",
     programName: "ElysiumNet (Oficial)",
+    tags: ["ElysiumNet", "Multiplayer Geral", "Sem Ban"],
     officialUrl: "https://elysiumnet.live/",
-    shortDesc: "Aprenda a instalar e utilizar a rede ElysiumNet para conectar seu PS4 desbloqueado a servidores comunitários de vários jogos.",
+    shortDesc: "Conecte seu PS4 desbloqueado a servidores comunitários de diversos jogos através da rede segura do ElysiumNet.",
     tiktokVideoUrl: "https://www.tiktok.com/@edson_junior3/video/7707105076225117448", // Vídeo oficial do Edson Junior
     writtenGuide: [
       {
-        step: "Passo 1: Baixar o Cliente Oficial no Site ElysiumNet",
-        text: "Acesse o site oficial <a href='https://elysiumnet.live/' target='_blank' class='inline-host-link'>elysiumnet.live</a> e baixe o aplicativo para computador que gerencia as salas e servidores ativos."
+        step: "Passo 1: Baixar o Cliente ElysiumNet",
+        text: "Acesse o site <a href='https://elysiumnet.live/' target='_blank' class='inline-host-link'>elysiumnet.live</a> e baixe o aplicativo no PC para gerenciar salas."
       },
       {
-        step: "Passo 2: Criar sua Conta ou Fazer Login",
-        text: "Abra o ElysiumNet e crie seu perfil de jogador para ter acesso à lista de salas brasileiras e globais."
+        step: "Passo 2: Criar Conta de Jogador",
+        text: "Abra o programa e crie seu perfil para ter acesso às salas de jogos brasileiras e internacionais."
       },
       {
-        step: "Passo 3: Sincronizar o PS4 na Rede Local",
-        text: "Conecte o PS4 e o programa na mesma faixa de IP. O ElysiumNet reconhecerá o console com GoldHEN automaticamente."
+        step: "Passo 3: Sincronizar na Mesma Rede",
+        text: "Mantenha o PC e o PS4 na mesma rede local. O ElysiumNet detectará o console com GoldHEN automaticamente."
       },
       {
-        step: "Passo 4: Escolher o Jogo e Entrar na Sala",
-        text: "Selecione o jogo desejado na lista, clique em 'Conectar' e abra o jogo no PS4 indo na opção de Multiplayer / LAN. Você já estará pronto para jogar com a galera!"
+        step: "Passo 4: Conectar e Entrar na Partida",
+        text: "Escolha o jogo na lista, clique em Conectar e entre no modo Multiplayer/LAN dentro do jogo no PS4!"
       }
     ],
-    importantTip: "O ElysiumNet é totalmente seguro para PS4 desbloqueado porque não passa pelos servidores oficiais da PSN, eliminando qualquer risco de banimento do console."
+    importantTip: "O ElysiumNet não utiliza servidores da Sony, portanto é 100% livre de banimento da PSN."
   },
 
   // CARD 3: PSBOX (XCLOUD & FORTNITE VIA NUVEM)
@@ -146,29 +150,31 @@ const ONLINE_GUIDES = [
     badge: "xCloud / Nuvem",
     badgeType: "fire",
     icon: "fa-solid fa-cloud",
-    programName: "PSBox Cloud Gaming (por RafaelNGP)",
+    coverClass: "cover-art-psbox",
+    programName: "PSBox Cloud Gaming",
+    tags: ["xCloud Nuvem", "Fortnite PS4", "Xbox Game Pass"],
     officialUrl: "https://github.com/RafaelNGP/psbox-cloud-gaming/releases",
-    shortDesc: "Jogue jogos do Xbox Cloud Gaming (xCloud) direto no PS4 desbloqueado via streaming na nuvem. É a forma definitiva de jogar Fortnite no PS4 desbloqueado sem risco!",
-    tiktokVideoUrl: null, // Sem vídeo conforme solicitado pelo usuário
+    shortDesc: "Jogue jogos do Xbox Cloud Gaming e Fortnite direto no PS4 desbloqueado via streaming na nuvem sem ocupar HD.",
+    tiktokVideoUrl: null,
     writtenGuide: [
       {
-        step: "Passo 1: Baixar o PSBox no GitHub Oficial",
-        text: "Acesse a página de lançamentos oficiais do <a href='https://github.com/RafaelNGP/psbox-cloud-gaming/releases' target='_blank' class='inline-host-link'>PSBox no GitHub</a> e baixe o arquivo .pkg da versão mais recente."
+        step: "Passo 1: Baixar o .pkg no GitHub",
+        text: "Acesse os lançamentos do <a href='https://github.com/RafaelNGP/psbox-cloud-gaming/releases' target='_blank' class='inline-host-link'>PSBox no GitHub</a> e baixe a versão mais recente."
       },
       {
-        step: "Passo 2: Instalar o .PKG no PS4",
-        text: "Coloque o arquivo baixado em um pendrive em formato exFAT e instale no console através do Package Installer do GoldHEN."
+        step: "Passo 2: Instalar no PS4",
+        text: "Passe o arquivo para um pendrive exFAT e faça a instalação pelo Package Installer do GoldHEN."
       },
       {
-        step: "Passo 3: Fazer Login com a Conta Microsoft Xbox",
-        text: "Abra o aplicativo PSBox no PS4 e faça login com a sua conta da Microsoft (Xbox). Para a maioria dos jogos precisa do Game Pass Ultimate, mas jogos gratuitos como Fortnite funcionam sem precisar de assinatura!"
+        step: "Passo 3: Login na Conta Xbox/Microsoft",
+        text: "Abra o PSBox e entre com sua conta. Jogos gratuitos como Fortnite não exigem assinatura paga!"
       },
       {
-        step: "Passo 4: Jogar os Jogos do xCloud na Nuvem",
-        text: "Escolha qualquer jogo do catálogo (como Fortnite, Forza, etc.) e jogue via streaming diretamente no PS4 sem ocupar espaço no armazenamento interno!"
+        step: "Passo 4: Jogar via Streaming",
+        text: "Selecione o jogo e jogue na nuvem sem precisar baixar arquivos gigantes no armazenamento interno."
       }
     ],
-    importantTip: "No PS4 desbloqueado, a única forma de jogar Fortnite sem risco de atualização ou ban da PSN é através do PSBox via nuvem do xCloud!"
+    importantTip: "A melhor e única forma de jogar Fortnite no PS4 desbloqueado com segurança total."
   }
 ];
 

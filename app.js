@@ -98,75 +98,109 @@ function renderGoldhenGuides() {
   `;
 }
 
-// 2.5 RENDERIZAR SEÇÃO DE JOGAR ONLINE (XEMOLINK & ELYSIUMNET)
-function renderOnlineGuides() {
+// 2.5 RENDERIZAR SEÇÃO DE JOGAR ONLINE (ESTILO CARDS COMPACTOS COM VÍDEO + SANFONA)
+function renderOnlineGuides(searchQuery = "") {
   const container = document.getElementById("onlineGuidesContainer");
   if (!container || typeof ONLINE_GUIDES === "undefined") return;
 
+  let filtered = ONLINE_GUIDES;
+  if (searchQuery.trim() !== "") {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(g =>
+      g.title.toLowerCase().includes(q) ||
+      g.shortDesc.toLowerCase().includes(q) ||
+      (g.tags && g.tags.some(t => t.toLowerCase().includes(q))) ||
+      g.programName.toLowerCase().includes(q) ||
+      g.writtenGuide.some(s => s.text.toLowerCase().includes(q) || s.step.toLowerCase().includes(q))
+    );
+  }
+
   container.innerHTML = `
-    <!-- Texto Introdutório Explicativo -->
-    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
-      <div style="width: 44px; height: 44px; background: rgba(16, 185, 129, 0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #34d399; font-size: 1.3rem; flex-shrink: 0;">
+    <!-- Texto Introdutório Explicativo Compacto -->
+    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); padding: 1.1rem 1.4rem; margin-bottom: 1.75rem; display: flex; align-items: center; gap: 1rem;">
+      <div style="width: 42px; height: 42px; background: rgba(16, 185, 129, 0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #34d399; font-size: 1.25rem; flex-shrink: 0;">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <div>
-        <h4 style="color: #fff; font-size: 1.05rem; font-family: var(--font-accent); font-weight: 700; margin-bottom: 0.2rem;">Como funciona o Multiplayer no PS4 Desbloqueado?</h4>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
-          Para jogar online sem passar pela PSN e sem risco de ban, usamos dois programas principais: o <strong>XeMoistiesGames (Xemolink)</strong> e o <strong>ElysiumNet</strong>. Eles simulam redes locais (LAN Play) via túnel seguro pela internet, permitindo entrar em partidas públicas e privadas com a comunidade!
+        <h4 style="color: #fff; font-size: 1rem; font-family: var(--font-accent); font-weight: 700; margin-bottom: 0.15rem;">Como funciona o Multiplayer no PS4 Desbloqueado?</h4>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
+          Para jogar online sem risco de ban da PSN, usamos clientes de rede local simulada (LAN Play como <strong>Xemolink</strong> e <strong>ElysiumNet</strong>) ou streaming na nuvem (<strong>PSBox</strong>). Selecione abaixo o tutorial desejado para ver o vídeo e o passo a passo:
         </p>
       </div>
     </div>
 
-    <!-- Cards dos Tutoriais Online -->
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
-      ${ONLINE_GUIDES.map(guide => `
-        <article class="guide-card" style="border-color: rgba(16, 185, 129, 0.25);">
-          <div class="guide-card-header">
-            <div class="guide-card-title-wrap">
-              <div class="guide-card-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
-                <i class="${guide.icon}"></i>
+    <!-- Grid de Cards Compactos Seguindo o Padrão de Resolução de Erros -->
+    <div class="problems-grid online-grid">
+      ${filtered.length === 0 ? `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: rgba(15, 23, 42, 0.6); border-radius: 12px; border: 1px dashed rgba(16, 185, 129, 0.3);">
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">Nenhum tutorial online encontrado para essa busca.</p>
+        </div>
+      ` : filtered.map(guide => `
+        <article class="problem-card online-card" id="card-${guide.id}">
+          <!-- Capa Estilizada de Vídeo / Tutorial -->
+          <div class="video-cover-box" onclick="window.open('${guide.tiktokVideoUrl || guide.officialUrl}', '_blank')" title="${guide.tiktokVideoUrl ? 'Assistir tutorial no TikTok' : 'Acessar página oficial'}">
+            <div class="cover-bg-art ${guide.coverClass || 'cover-art-default'}"></div>
+            <div class="video-cover-overlay">
+              <div class="cover-badge-top" style="border-color: rgba(16, 185, 129, 0.4);">
+                <i class="${guide.tiktokVideoUrl ? 'fa-brands fa-tiktok' : 'fa-solid fa-gamepad'}" style="color: #34d399;"></i>
+                <span>${guide.tiktokVideoUrl ? 'VÍDEO NO TIKTOK' : 'APP / OFICIAL'}</span>
               </div>
-              <div>
-                <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.25rem;">
-                  <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 50px; border: 1px solid rgba(16, 185, 129, 0.4);">
-                    ${guide.badge}
-                  </span>
-                  <span style="color: var(--text-dim); font-size: 0.8rem;">Programa: ${guide.programName}</span>
+
+              <div class="cover-play-center" style="background: rgba(16, 185, 129, 0.9); box-shadow: 0 0 25px rgba(16, 185, 129, 0.7);">
+                <i class="${guide.tiktokVideoUrl ? 'fa-solid fa-play' : 'fa-solid fa-arrow-up-right-from-square'}"></i>
+              </div>
+
+              <div class="cover-bottom-bar">
+                <span><i class="${guide.icon}"></i> ${guide.badge}</span>
+                <span>${guide.tiktokVideoUrl ? 'Toque para assistir' : 'Acessar site'} <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo do Card -->
+          <div class="problem-card-body">
+            <div class="problem-tags">
+              ${(guide.tags || [guide.badge]).map(t => `<span class="tag-item" style="border-color: rgba(16, 185, 129, 0.3); color: #a7f3d0; background: rgba(16, 185, 129, 0.1);">${t}</span>`).join("")}
+            </div>
+
+            <h3 class="problem-title">${guide.title}</h3>
+            <p class="problem-desc">${guide.shortDesc}</p>
+
+            <!-- Botão Sanfona para Expandir Passo a Passo -->
+            <button class="solution-accordion-btn" onclick="toggleSolution('${guide.id}')">
+              <span><i class="fa-solid fa-file-lines"></i> Ver Tutorial Passo a Passo</span>
+              <i class="fa-solid fa-chevron-down" id="arrow-${guide.id}"></i>
+            </button>
+
+            <!-- Conteúdo Oculto/Expansível -->
+            <div class="solution-accordion-content" id="sol-${guide.id}">
+              ${guide.writtenGuide.map(st => `
+                <div class="sol-step" style="border-left-color: #10b981;">
+                  <div class="sol-step-title" style="color: #a7f3d0;"><i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; margin-right: 0.35rem; color: #34d399;"></i>${st.step}</div>
+                  <div class="sol-step-text">${st.text}</div>
                 </div>
-                <h3 class="guide-card-title">${guide.title}</h3>
-                <p class="guide-card-subtitle">${guide.shortDesc}</p>
+              `).join("")}
+
+              <div class="guide-tip-box" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #a7f3d0; margin: 0.85rem 0 1rem; font-size: 0.82rem; padding: 0.65rem 0.85rem;">
+                <i class="fa-solid fa-shield-heart" style="color: #34d399;"></i>
+                <span><strong>Dica:</strong> ${guide.importantTip}</span>
               </div>
-            </div>
 
-            <!-- Botões de Ação: Site Oficial e Vídeo TikTok -->
-            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-              <a href="${guide.officialUrl}" target="_blank" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; text-decoration: none; padding: 0.65rem 1.15rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.25s ease;">
-                <i class="fa-solid fa-download"></i>
-                <span>${guide.id === 'jogar-nuvem-psbox' ? 'Baixar no GitHub Releases' : 'Site Oficial (Baixar)'}</span>
-              </a>
-
-              ${guide.tiktokVideoUrl ? `
-                <a href="${guide.tiktokVideoUrl}" target="_blank" class="btn-watch-tiktok" title="Assistir no TikTok">
-                  <i class="fa-brands fa-tiktok"></i>
-                  <span>Assistir Tutorial no TikTok</span>
+              <!-- Botões de Ação Direta -->
+              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <a href="${guide.officialUrl}" target="_blank" style="flex: 1; min-width: 130px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; text-decoration: none; padding: 0.65rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; transition: all 0.2s ease;">
+                  <i class="fa-solid fa-download"></i>
+                  <span>${guide.id === 'jogar-nuvem-psbox' ? 'Baixar no GitHub' : 'Site Oficial'}</span>
                 </a>
-              ` : ''}
-            </div>
-          </div>
 
-          <!-- Passos Escritos -->
-          <div class="steps-container">
-            ${guide.writtenGuide.map(item => `
-              <div class="step-row" style="border-left-color: #10b981;">
-                <h4 class="step-name" style="color: #a7f3d0;"><i class="fa-solid fa-chevron-right text-neon"></i> ${item.step}</h4>
-                <p class="step-desc">${item.text}</p>
+                ${guide.tiktokVideoUrl ? `
+                  <a href="${guide.tiktokVideoUrl}" target="_blank" class="btn-open-tiktok-video" style="flex: 1; min-width: 130px; margin-top: 0; padding: 0.65rem; font-size: 0.8rem;">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>Ver no TikTok</span>
+                  </a>
+                ` : ''}
               </div>
-            `).join("")}
-          </div>
-
-          <div class="guide-tip-box" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #a7f3d0;">
-            <i class="fa-solid fa-shield-heart"></i>
-            <span><strong>Dica de Segurança:</strong> ${guide.importantTip}</span>
+            </div>
           </div>
         </article>
       `).join("")}
@@ -354,8 +388,9 @@ function initSearch() {
       clearBtn.style.display = val.length > 0 ? "block" : "none";
     }
 
-    // Filtra cards de problemas
+    // Filtra cards de problemas e tutoriais online
     renderProblemSolutions("all", val);
+    renderOnlineGuides(val);
 
     // Se estiver pesquisando, rola suavemente até a seção de problemas se ela tiver resultados
     if (val.length > 2) {
@@ -371,6 +406,7 @@ function initSearch() {
       input.value = "";
       clearBtn.style.display = "none";
       renderProblemSolutions("all");
+      renderOnlineGuides();
     });
   }
 }
