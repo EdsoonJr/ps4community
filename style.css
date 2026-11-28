@@ -106,11 +106,9 @@ body {
 .gamer-navbar {
   position: sticky;
   top: 0;
-  background: rgba(7, 9, 19, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(7, 9, 19, 0.95);
   border-bottom: 1px solid var(--border-subtle);
-  z-index: 100;
+  z-index: 1000;
   padding: 0.75rem 0;
 }
 
@@ -1930,9 +1928,7 @@ body {
   width: 100vw;
   height: 100vh;
   background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 150;
+  z-index: 950;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -1949,6 +1945,12 @@ body {
 
 /* 1. NOTEBOOKS MENORES, TABLETS E DISPOSITIVOS MÓVEIS (<= 1180px) */
 @media (max-width: 1180px) {
+  .gamer-navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(7, 9, 19, 0.98);
+  }
+
   .nav-social {
     display: none;
   }
@@ -1964,11 +1966,9 @@ body {
     width: 290px;
     height: 100vh;
     height: 100dvh;
-    background: rgba(8, 12, 24, 0.97);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #080c18;
     border-left: 1px solid var(--border-glow);
-    z-index: 200;
+    z-index: 1100;
     flex-direction: column;
     padding: 1.5rem 1.25rem;
     gap: 0.4rem;
@@ -1978,7 +1978,7 @@ body {
   }
 
   .nav-menu.mobile-open {
-    right: 0;
+    right: 0 !important;
   }
 
   .nav-menu-header-mobile {

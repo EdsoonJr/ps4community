@@ -591,6 +591,12 @@ function initMobileMenu() {
       closeMenu();
     });
   });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu && navMenu.classList.contains("mobile-open")) {
+      closeMenu();
+    }
+  });
 }
 
 // 11. SCROLL SPY PARA MARCAR SEÇÃO ATIVA
