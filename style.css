@@ -164,6 +164,23 @@ body {
   letter-spacing: 1px;
 }
 
+.brand-by {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ps-cyan);
+  background: rgba(0, 210, 255, 0.12);
+  border: 1px solid rgba(0, 210, 255, 0.4);
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  vertical-align: middle;
+  margin-left: 0.45rem;
+  letter-spacing: 0.5px;
+  text-shadow: none;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
 .nav-menu {
   display: flex;
   gap: 0.5rem;
