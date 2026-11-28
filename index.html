@@ -35,13 +35,23 @@
           <i class="fa-brands fa-playstation"></i>
         </div>
         <div class="brand-info">
-          <span class="brand-title">PS4 <span class="neon-text">COMMUNITY</span> <span class="brand-by">By Edson
-              Junior</span></span>
+          <span class="brand-title">PS4 <span class="neon-text">COMMUNITY</span> <span class="brand-by">By Edson Junior</span></span>
           <span class="brand-tagline">Desbloqueio, GoldHEN & Suporte TikTok</span>
         </div>
       </div>
 
+      <!-- Menu de Navegação (Desktop & Mobile Drawer) -->
       <nav class="nav-menu" id="navMenu">
+        <div class="nav-menu-header-mobile">
+          <div class="nav-mobile-brand">
+            <i class="fa-brands fa-playstation text-neon"></i>
+            <span>PS4 COMMUNITY</span>
+          </div>
+          <button class="btn-close-nav-mobile" id="btnCloseNavMobile" aria-label="Fechar Menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
         <a href="#desbloqueio" class="nav-item active"><i class="fa-solid fa-unlock-keyhole"></i> Desbloqueio</a>
         <a href="#goldhen" class="nav-item"><i class="fa-solid fa-sliders"></i> GoldHEN</a>
         <a href="#online" class="nav-item"><i class="fa-solid fa-wifi"></i> Jogar Online</a>
@@ -49,6 +59,13 @@
         <a href="#problemas" class="nav-item"><i class="fa-solid fa-wrench"></i> Resolução de Erros</a>
         <a href="#hosts" class="nav-item"><i class="fa-solid fa-globe"></i> Hosts</a>
         <a href="#faq" class="nav-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+
+        <div class="nav-mobile-footer-actions">
+          <a href="https://www.tiktok.com/@edson_junior3" target="_blank" rel="noopener noreferrer" class="btn-tiktok-main mobile-tiktok-btn">
+            <i class="fa-brands fa-tiktok"></i>
+            <span>Meus Vídeos no TikTok</span>
+          </a>
+        </div>
       </nav>
 
       <div class="nav-social">
@@ -57,8 +74,21 @@
           <span>Meus Vídeos no TikTok</span>
         </a>
       </div>
+
+      <!-- Ações do Header no Mobile (Atalho TikTok + Botão Hambúrguer) -->
+      <div class="nav-mobile-actions">
+        <a href="https://www.tiktok.com/@edson_junior3" target="_blank" rel="noopener noreferrer" class="btn-tiktok-icon-mobile" title="Canal TikTok">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <button class="btn-hamburger" id="btnToggleMobileMenu" aria-label="Abrir Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- Backdrop para fechar o menu mobile ao tocar fora -->
+  <div class="nav-mobile-backdrop" id="navBackdrop"></div>
 
   <!-- Hero Banner -->
   <section class="hero-banner">

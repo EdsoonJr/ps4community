@@ -1569,17 +1569,469 @@ body {
 }
 
 /* =====================================================
-   RESPONSIVIDADE (MOBILE & TABLET)
+   COMPONENTES DO MENU MOBILE (DRAWER & BOTÕES)
    ===================================================== */
-@media (max-width: 900px) {
-  .nav-menu {
+.nav-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-hamburger {
+  width: 42px;
+  height: 42px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.btn-hamburger:hover,
+.btn-hamburger:active {
+  background: rgba(0, 112, 209, 0.25);
+  border-color: var(--ps-cyan);
+  color: var(--ps-cyan);
+}
+
+.btn-tiktok-icon-mobile {
+  width: 42px;
+  height: 42px;
+  background: rgba(254, 44, 85, 0.15);
+  border: 1px solid rgba(254, 44, 85, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 10px rgba(254, 44, 85, 0.25);
+}
+
+.btn-tiktok-icon-mobile i {
+  color: var(--tiktok-pink);
+}
+
+.nav-menu-header-mobile {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-close-nav-mobile {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-close-nav-mobile:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.nav-mobile-footer-actions {
+  display: none;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-mobile-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.nav-mobile-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================================================
+   RESPONSIVIDADE COMPLETA (TABLETS & SMARTPHONES)
+   ===================================================== */
+
+/* 1. TABLETS E TELAS MÉDIAS (<= 992px) */
+@media (max-width: 992px) {
+  .nav-social {
     display: none;
   }
+
+  .nav-mobile-actions {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 290px;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(8, 12, 24, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border-glow);
+    z-index: 200;
+    flex-direction: column;
+    padding: 1.5rem 1.25rem;
+    gap: 0.4rem;
+    overflow-y: auto;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.85);
+  }
+
+  .nav-menu.mobile-open {
+    right: 0;
+  }
+
+  .nav-menu-header-mobile {
+    display: flex;
+  }
+
+  .nav-mobile-footer-actions {
+    display: block;
+  }
+
+  .nav-item {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-item.active {
+    background: rgba(0, 112, 209, 0.2);
+    border-color: var(--ps-blue-bright);
+    color: #fff;
+  }
+
+  .hero-banner {
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .hero-heading {
+    font-size: 2.2rem;
+  }
+
+  .guide-card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .btn-watch-tiktok {
+    width: 100%;
+    justify-content: center;
+  }
+
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .problems-grid {
+}
+
+/* 2. SMARTPHONES EM GERAL (<= 768px) */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-by {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.45rem;
+    margin-left: 0.25rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.65rem;
+  }
+
+  .brand-ps-logo {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+  }
+
+  /* Hero Section */
+  .hero-banner {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .hero-heading {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .pill-status {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .search-wrapper {
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+  }
+
+  .search-wrapper input {
+    font-size: 0.88rem;
+  }
+
+  .search-wrapper input::placeholder {
+    font-size: 0.8rem;
+  }
+
+  /* Atalhos Rápidos com Scroll Touch Fluido */
+  .quick-badges {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .quick-badges::-webkit-scrollbar {
+    display: none;
+  }
+
+  .badge-label {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+  }
+
+  .quick-chip {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  /* Títulos de Seção */
+  .section-title-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title-bar h2 {
+    font-size: 1.35rem;
+  }
+
+  .section-title-bar p {
+    font-size: 0.85rem;
+  }
+
+  .section-action-tag {
+    align-self: flex-start;
+    font-size: 0.75rem;
+  }
+
+  /* Pílulas de Filtros com Scroll Horizontal no Celular */
+  .problem-filter-pills,
+  .download-filter-pills {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.5rem;
+  }
+
+  .problem-filter-pills::-webkit-scrollbar,
+  .download-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .p-pill,
+  .d-pill {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: 0.45rem 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* Grids Adaptativos (1 Coluna Fluida sem Quebra) */
+  .problems-grid,
+  .downloads-mini-grid,
+  .hosts-flex-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .video-cover-box {
+    height: 175px;
+  }
+
+  .problem-card-body {
+    padding: 1.2rem;
+  }
+
+  .problem-title {
+    font-size: 1.15rem;
+  }
+
+  .problem-desc {
+    font-size: 0.86rem;
+  }
+
+  .solution-accordion-btn {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  /* Cards de Guia */
+  .guide-card {
+    padding: 1.25rem;
+  }
+
+  .step-row {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .step-name {
+    font-size: 0.92rem;
+  }
+
+  .step-desc {
+    font-size: 0.86rem;
+  }
+
+  /* Hosts Buttons */
+  .host-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .btn-copy-host,
+  .btn-open-host {
+    width: 100%;
+    justify-content: center;
+    padding: 0.65rem;
+  }
+
+  /* Toast no Celular */
+  .toast-box {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1.25rem;
+    transform: translateY(100px);
+    justify-content: center;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .toast-box.show {
+    transform: translateY(0);
+  }
+}
+
+/* 3. SMARTPHONES MENORES (<= 480px) */
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 0.95rem;
+  }
+
+  .brand-by {
+    display: none; /* Oculta na navbar minúscula para não esmagar a logo */
+  }
+
+  .hero-heading {
+    font-size: 1.5rem;
+  }
+
+  .icon-cube {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .guide-card-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .guide-card-title {
+    font-size: 1.15rem;
+  }
+
+  .download-mini-card {
+    padding: 1rem;
+  }
+
+  .dl-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-copy-pkg {
+    width: 100%;
+    height: 36px;
+  }
+
+  .btn-download-pkg {
+    width: 100%;
   }
 }

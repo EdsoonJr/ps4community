@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initSearch();
   initProblemFilters();
   initDownloadFilters();
+  initMobileMenu();
+  initScrollSpy();
 });
 
 // 1. RENDERIZAR GUIA DE DESBLOQUEIO (NAVEGADOR)
@@ -558,6 +560,65 @@ function showToast(msg) {
   setTimeout(() => {
     toast.classList.remove("show");
   }, 2800);
+}
+
+// 10. CONTROLE DO MENU MOBILE (DRAWER)
+function initMobileMenu() {
+  const menuBtn = document.getElementById("btnToggleMobileMenu");
+  const closeBtn = document.getElementById("btnCloseNavMobile");
+  const navMenu = document.getElementById("navMenu");
+  const backdrop = document.getElementById("navBackdrop");
+  const navLinks = document.querySelectorAll(".nav-menu .nav-item");
+
+  function openMenu() {
+    if (navMenu) navMenu.classList.add("mobile-open");
+    if (backdrop) backdrop.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMenu() {
+    if (navMenu) navMenu.classList.remove("mobile-open");
+    if (backdrop) backdrop.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  if (menuBtn) menuBtn.addEventListener("click", openMenu);
+  if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+  if (backdrop) backdrop.addEventListener("click", closeMenu);
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      closeMenu();
+    });
+  });
+}
+
+// 11. SCROLL SPY PARA MARCAR SEÇÃO ATIVA
+function initScrollSpy() {
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-menu .nav-item");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+    sections.forEach(section => {
+      const sectionHeight = section.offsetHeight;
+      const sectionTop = section.offsetTop - 140;
+      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    if (current) {
+      navLinks.forEach(link => {
+        if (link.getAttribute("href") === `#${current}`) {
+          navLinks.forEach(l => l.classList.remove("active"));
+          link.classList.add("active");
+        }
+      });
+    }
+  });
 }
 
 // Atribui ao escopo global para chamadas inline
