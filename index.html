@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS4 Desbloqueio & GoldHEN | Central de Ajuda & Tutoriais</title>
+  
+  <!-- Fontes Gamer & UI Moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Ícones FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Efeitos de Fundo Gamer -->
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+  <div class="cyber-grid"></div>
+
+  <!-- Header / Navbar Gamer -->
+  <header class="gamer-navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-ps-logo">
+          <i class="fa-brands fa-playstation"></i>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">PS4 <span class="neon-text">COMMUNITY</span></span>
+          <span class="brand-tagline">Desbloqueio, GoldHEN & Suporte TikTok</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#desbloqueio" class="nav-item active"><i class="fa-solid fa-unlock-keyhole"></i> Desbloqueio</a>
+        <a href="#goldhen" class="nav-item"><i class="fa-solid fa-sliders"></i> GoldHEN</a>
+        <a href="#online" class="nav-item"><i class="fa-solid fa-wifi"></i> Jogar Online</a>
+        <a href="#problemas" class="nav-item"><i class="fa-solid fa-wrench"></i> Resolução de Erros</a>
+        <a href="#hosts" class="nav-item"><i class="fa-solid fa-globe"></i> Hosts</a>
+        <a href="#faq" class="nav-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+      </nav>
+
+      <div class="nav-social">
+        <a href="https://www.tiktok.com" target="_blank" class="btn-tiktok-main" id="headerTiktokBtn">
+          <i class="fa-brands fa-tiktok"></i>
+          <span>Meus Vídeos no TikTok</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="pill-status">
+        <span class="pulse-indicator"></span>
+        <span>Guia Definitivo para a Comunidade de PS4</span>
+      </div>
+
+      <h1 class="hero-heading">
+        Tudo Sobre <span class="glow-blue">Desbloqueio</span>, <span class="glow-gold">GoldHEN</span> & <span class="glow-cyan">Solução de Problemas</span>
+      </h1>
+
+      <p class="hero-desc">
+        Reunimos tudo o que você precisa em um só lugar: tutoriais escritos detalhados para quem gosta de ler e o botão direto para assistir à explicação prática nos meus vídeos do <strong>TikTok</strong>.
+      </p>
+
+      <!-- Barra de Pesquisa Rápida (Filtra Tudo em Tempo Real) -->
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-ico"></i>
+        <input type="text" id="globalSearch" placeholder="Pesquisar problema, erro ou tutorial (Ex: NP Environment, download travado, host, cadeado, FTP)...">
+        <button class="btn-clear" id="btnClearSearch" title="Limpar busca"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Atalhos de Navegação Rápida -->
+      <div class="quick-badges">
+        <span class="badge-label">Acesso rápido:</span>
+        <a href="#problemas" class="quick-chip"><i class="fa-solid fa-triangle-exclamation"></i> Resolver Erros</a>
+        <a href="#desbloqueio" class="quick-chip"><i class="fa-solid fa-globe"></i> Como Desbloquear</a>
+        <a href="#goldhen" class="quick-chip"><i class="fa-solid fa-sliders"></i> Configurar GoldHEN</a>
+        <a href="#hosts" class="quick-chip"><i class="fa-solid fa-server"></i> Links de Hosts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <main class="page-content">
+
+    <!-- SEÇÃO 1: COMO DESBLOQUEAR O PS4 (NAVEGADOR) -->
+    <section id="desbloqueio" class="content-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube"><i class="fa-solid fa-unlock-keyhole"></i></div>
+          <div>
+            <h2>Como Desbloquear o PS4 pelo Navegador</h2>
+            <p>O método mais acessível e prático usando os hosts online diretamente no console.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-cards-wrapper" id="unlockGuideContainer">
+        <!-- Injetado dinamicamente -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: COMO CONFIGURAR O GOLDHEN -->
+    <section id="goldhen" class="content-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube gold-cube"><i class="fa-solid fa-sliders"></i></div>
+          <div>
+            <h2>Como Configurar o GoldHEN</h2>
+            <p>Configurações fundamentais para tirar o melhor proveito, habilitar FTP, Cheats e travar atualizações.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-cards-wrapper" id="goldhenGuideContainer">
+        <!-- Injetado dinamicamente -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO NOVINHA: COMO JOGAR ONLINE NO PS4 DESBLOQUEADO -->
+    <section id="online" class="content-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube green-cube"><i class="fa-solid fa-wifi"></i></div>
+          <div>
+            <h2>Como Jogar Online no PS4 Desbloqueado (Multiplayer)</h2>
+            <p>Jogue GTA 5 e dezenas de jogos com a comunidade através do Xemolink e ElysiumNet sem risco de ban da PSN.</p>
+          </div>
+        </div>
+        <div class="section-action-tag">
+          <i class="fa-solid fa-gamepad"></i> Multiplayer Ativo & Seguro
+        </div>
+      </div>
+
+      <div class="guide-cards-wrapper" id="onlineGuidesContainer">
+        <!-- Injetado dinamicamente via app.js -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: CENTRAL DE RESOLUÇÃO DE PROBLEMAS (DESTAQUE MÁXIMO) -->
+    <section id="problemas" class="content-section highlight-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube red-cube"><i class="fa-solid fa-wrench"></i></div>
+          <div>
+            <h2>Central de Resolução de Problemas & Erros Comuns</h2>
+            <p>Soluções passo a passo para as falhas que a galera mais relata nos comentários do TikTok.</p>
+          </div>
+        </div>
+        <div class="section-action-tag">
+          <i class="fa-solid fa-circle-check"></i> Todas com Texto + Vídeo no TikTok
+        </div>
+      </div>
+
+      <!-- Filtros Rápidos de Problemas -->
+      <div class="problem-filter-pills">
+        <button class="p-pill active" data-filter="all">Todos os Erros</button>
+        <button class="p-pill" data-filter="Lojas & Homebrew">Lojas & Aplicativos</button>
+        <button class="p-pill" data-filter="Download">Downloads & Jogos</button>
+        <button class="p-pill" data-filter="Navegador">Navegador & Memória</button>
+        <button class="p-pill" data-filter="Armazenamento">HD & Pendrive</button>
+      </div>
+
+      <div class="problems-grid" id="problemsGrid">
+        <!-- Injetado dinamicamente via app.js -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: HOSTS DE DESBLOQUEIO CONFIÁVEIS -->
+    <section id="hosts" class="content-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube"><i class="fa-solid fa-server"></i></div>
+          <div>
+            <h2>Hosts de Exploit Recomendados</h2>
+            <p>Links testados pela comunidade para você digitar e salvar no navegador do seu PS4.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hosts-flex-grid" id="hostsListContainer">
+        <!-- Injetado dinamicamente -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: DÚVIDAS FREQUENTES (FAQ) -->
+    <section id="faq" class="content-section">
+      <div class="section-title-bar">
+        <div class="title-with-icon">
+          <div class="icon-cube"><i class="fa-solid fa-circle-question"></i></div>
+          <div>
+            <h2>Perguntas Frequentes da Comunidade</h2>
+            <p>Respostas diretas e sem enrolação para as dúvidas que você sempre quis tirar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-accordion-list" id="faqAccordion">
+        <!-- Injetado dinamicamente -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Interativo de Vídeo / Tutorial Expandido -->
+  <div class="gamer-modal" id="infoModal">
+    <div class="gamer-modal-backdrop" id="modalBackdrop"></div>
+    <div class="gamer-modal-box">
+      <button class="modal-btn-close" id="btnCloseModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-inner-content" id="modalContent">
+        <!-- Conteúdo do Modal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Para quando o usuário copiar um link de host) -->
+  <div class="toast-box" id="toast">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toastMsg">Link copiado com sucesso!</span>
+  </div>
+
+  <!-- Footer Gamer -->
+  <footer class="gamer-footer">
+    <div class="footer-inner">
+      <div class="footer-col brand-col">
+        <div class="brand">
+          <div class="brand-ps-logo"><i class="fa-brands fa-playstation"></i></div>
+          <span class="brand-title">PS4 <span class="neon-text">HUB</span></span>
+        </div>
+        <p>Feito para ajudar a comunidade com tutoriais mastigados, guias escritos e vídeos práticos no TikTok.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navegação Rápida</h3>
+        <ul>
+          <li><a href="#desbloqueio">Como Desbloquear</a></li>
+          <li><a href="#goldhen">Configurações do GoldHEN</a></li>
+          <li><a href="#problemas">Resolução de Problemas</a></li>
+          <li><a href="#hosts">Lista de Hosts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Canal no TikTok</h3>
+        <p>Siga para receber os novos vídeos de tutoriais, resolução de erros e dicas exclusivas:</p>
+        <a href="https://www.tiktok.com" target="_blank" class="footer-tiktok-btn">
+          <i class="fa-brands fa-tiktok"></i>
+          <span>Acessar Canal do TikTok</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p>© 2026 PS4 Community Tutorial Hub. Desenvolvido para auxílio comunitário e fins educacionais.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

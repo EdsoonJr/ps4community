@@ -1,0 +1,12 @@
+{
+  "name": "ps4-community-tutorial-hub",
+  "version": "1.0.0",
+  "description": "Central de tutoriais de PS4, GoldHEN e resolução de problemas integrada com vídeos do TikTok",
+  "scripts": {
+    "start": "live-server . --port=5500 --open",
+    "dev": "live-server . --port=5500 --open"
+  },
+  "keywords": ["ps4", "jailbreak", "goldhen", "tiktok", "gaming"],
+  "author": "",
+  "license": "MIT"
+}
