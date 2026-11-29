@@ -376,8 +376,8 @@ const DOWNLOADS_LIST = [
     icon: "fa-solid fa-store",
     badge: "Loja PKG",
     desc: "Loja completa de jogos e homebrews diretamente na tela do seu console.",
-    filename: "Infinitykkj-STORE-0.0.12-PS4-Beta-PKG.pkg",
-    url: "https://www.mediafire.com/file/mvn32nb7btgkjng/Infinitykkj-STORE-0.0.12-PS4-Beta-PKG.pkg/file",
+    filename: "Infinitykkj-STORE-0.0.13-PS4-Beta-PKG.pkg",
+    url: "https://www.mediafire.com/file/s43bzl7h0ael6z0/Infinitykkj-STORE-0.0.13-PS4-Beta-PKG.pkg/file",
     glowColor: "#38bdf8"
   },
   {
