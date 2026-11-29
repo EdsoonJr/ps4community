@@ -2100,13 +2100,17 @@ body {
 
   /* Atalhos Rápidos com Scroll Touch Fluido */
   .quick-badges {
+    display: flex;
     overflow-x: auto;
     flex-wrap: nowrap;
-    padding-bottom: 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0.25rem 0.75rem 0.6rem 0.25rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     width: 100%;
     margin-top: 1rem;
+    gap: 0.5rem;
   }
 
   .quick-badges::-webkit-scrollbar {
@@ -2115,11 +2119,13 @@ body {
 
   .badge-label {
     flex-shrink: 0;
+    white-space: nowrap;
     font-size: 0.78rem;
   }
 
   .quick-chip {
     flex-shrink: 0;
+    white-space: nowrap;
     font-size: 0.8rem;
     padding: 0.35rem 0.75rem;
   }
@@ -2151,6 +2157,7 @@ body {
     display: flex;
     overflow-x: auto;
     flex-wrap: nowrap;
+    justify-content: flex-start;
     padding-bottom: 0.6rem;
     margin-bottom: 1.5rem;
     -webkit-overflow-scrolling: touch;
