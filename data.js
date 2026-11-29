@@ -95,11 +95,11 @@ const ONLINE_GUIDES = [
       },
       {
         step: "Passo 2: Login com Discord",
-        text: "Abra o aplicativo ou site do Xemolink e conecte-se com sua conta Discord para autenticação."
+        text: "Abra o site do Xemolink e conecte-se com sua conta Discord para autenticação."
       },
       {
         step: "Passo 3: Instalar o .pkg no PS4",
-        text: "Baixe o arquivo .pkg do Xemolink, coloque no pendrive (exFAT) e instale via Package Installer do GoldHEN."
+        text: "Baixe o arquivo .pkg do Xemolink, coloque no pendrive (exFAT) ou FTP e instale via Package Installer do GoldHEN."
       },
       {
         step: "Passo 4: Sincronizar Código e Jogar",
