@@ -398,7 +398,7 @@ body {
 .quick-badges {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   flex-wrap: wrap;
   gap: 0.6rem;
   font-size: 0.85rem;
@@ -2027,6 +2027,38 @@ body {
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  /* Atalhos Rápidos com Scroll Touch Fluido */
+  .quick-badges {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start !important;
+    align-items: center;
+    padding: 0.25rem 0.75rem 0.6rem 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  .quick-badges::-webkit-scrollbar {
+    display: none;
+  }
+
+  .badge-label {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 0.78rem;
+  }
+
+  .quick-chip {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.75rem;
   }
 }
 

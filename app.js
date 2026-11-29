@@ -15,7 +15,20 @@ document.addEventListener("DOMContentLoaded", () => {
   initDownloadFilters();
   initMobileMenu();
   initScrollSpy();
+  initQuickBadgesScroll();
 });
+
+window.addEventListener("load", () => {
+  initQuickBadgesScroll();
+});
+
+// Garante que a barra de atalhos rápidos inicie sempre no primeiro item (esquerda)
+function initQuickBadgesScroll() {
+  const quickBadges = document.querySelector(".quick-badges");
+  if (quickBadges) {
+    quickBadges.scrollLeft = 0;
+  }
+}
 
 // 1. RENDERIZAR GUIA DE DESBLOQUEIO (NAVEGADOR)
 function renderUnlockGuides() {
