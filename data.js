@@ -370,6 +370,17 @@ const FREQUENT_FAQS = [
 // 6. LINKS ÚTEIS & DOWNLOADS ESSENCIAIS (.PKG)
 const DOWNLOADS_LIST = [
   {
+    id: "orbisweb",
+    name: "OrbisWeb",
+    category: "Utilitários",
+    icon: "fa-solid fa-globe",
+    badge: "Navegador PS4",
+    desc: "Navegador de internet completo e atualizado para usar diretamente no seu PlayStation 4.",
+    filename: "OrbisWeb-v01.10.pkg",
+    url: "https://www.mediafire.com/file/e97bztysmbvowy2/OrbisWeb-v01.10.pkg/file",
+    glowColor: "#00d2ff"
+  },
+  {
     id: "infinitykkj-store",
     name: "InfinityKKJ Store",
     category: "Lojas",
@@ -478,16 +489,5 @@ const DOWNLOADS_LIST = [
     filename: "Kick-IPTV.pkg",
     url: "https://www.mediafire.com/file/romisb46p46qu1i/Kick-IPTV.pkg/file",
     glowColor: "#14b8a6"
-  },
-  {
-    id: "orbisweb",
-    name: "OrbisWeb",
-    category: "Utilitários",
-    icon: "fa-solid fa-globe",
-    badge: "Navegador PS4",
-    desc: "Navegador de internet completo e atualizado para usar diretamente no seu PlayStation 4.",
-    filename: "OrbisWeb-v01.10.pkg",
-    url: "https://www.mediafire.com/file/e97bztysmbvowy2/OrbisWeb-v01.10.pkg/file",
-    glowColor: "#00d2ff"
   }
 ];
