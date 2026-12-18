@@ -370,6 +370,17 @@ const FREQUENT_FAQS = [
 // 6. LINKS ÚTEIS & DOWNLOADS ESSENCIAIS (.PKG)
 const DOWNLOADS_LIST = [
   {
+    id: "ps4-download-manager",
+    name: "PS4 Download Manager",
+    category: "Utilitários",
+    icon: "fa-solid fa-cloud-arrow-down",
+    badge: "Gerenciador PKG",
+    desc: "Gerenciador de downloads para baixar arquivos e pacotes diretamente no PlayStation 4.",
+    filename: "PS4DM.pkg",
+    url: "https://www.mediafire.com/file/ix3qt6iavqilapa/PS4DM.pkg/file",
+    glowColor: "#0070d1"
+  },
+  {
     id: "orbisweb",
     name: "OrbisWeb",
     category: "Utilitários",
