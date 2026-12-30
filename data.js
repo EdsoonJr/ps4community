@@ -392,6 +392,17 @@ const DOWNLOADS_LIST = [
     glowColor: "#00d2ff"
   },
   {
+    id: "ps5-launcher",
+    name: "PS5 Launcher",
+    category: "Utilitários",
+    icon: "fa-brands fa-playstation",
+    badge: "Tema & Interface PS5",
+    desc: "Tema e launcher estilo PlayStation 5 para deixar o visual do seu PS4 parecido com o PS5.",
+    filename: "PS5Launcher.pkg",
+    url: "https://www.mediafire.com/file/pn34b8k1lhjn2qt/PS5Launcher.pkg/file",
+    glowColor: "#3b82f6"
+  },
+  {
     id: "infinitykkj-store",
     name: "InfinityKKJ Store",
     category: "Lojas",
